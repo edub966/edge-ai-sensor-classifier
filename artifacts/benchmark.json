@@ -1,0 +1,34 @@
+{
+  "accuracy": {
+    "population": "original subject-disjoint test split",
+    "test_windows": 2947,
+    "float": 0.7736681370885646,
+    "quantized": 0.7729894808279606,
+    "majority": 0.18221920597217509,
+    "delta_quant_minus_float": -0.000678656260604038,
+    "agreement": 0.9799796403121819
+  },
+  "model_size": {
+    "parameters": 78,
+    "float_parameter_bytes": 312,
+    "quantized_core_parameter_bytes": 96,
+    "quantized_scales_bytes": 28,
+    "quantized_total_model_bytes": 124,
+    "float_json_bytes": 4522,
+    "quantized_json_bytes": 1325
+  },
+  "ram_flash": {
+    "model_parameter_storage_bytes": 124,
+    "temporary_inference_buffer_bytes": 0,
+    "host_stack_register_storage": "compiler dependent, unmeasured",
+    "esp32_firmware_flash": "UNMEASURED",
+    "esp32_firmware_ram": "UNMEASURED"
+  },
+  "latency": {
+    "python_float_ns_per_window": 4620.855955208687,
+    "python_quantized_ns_per_window": 5672.637427892772,
+    "cpp_host_ns_per_window": 9.838541667,
+    "esp32_us_per_window": "UNMEASURED",
+    "method": "Python: perf_counter_ns over 10 full test passes; C++: steady_clock, -O2, 100000 x 24 vectors; inference only; macOS arm64 host"
+  }
+}
