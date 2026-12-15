@@ -2,6 +2,16 @@
 
 A reproducible six-class activity classifier using prerecorded inertial windows from [UCI Human Activity Recognition Using Smartphones](https://archive.ics.uci.edu/dataset/240/human%2Bactivity%2Brecognition%2Busing%2Bsmartphones) (CC BY 4.0). The project compares a majority baseline, a compact floating-point linear model, and integer-quantized inference. The C++ implementation and Arduino sketch replay held-out windows; no live sensor data or ESP32 execution is claimed.
 
+**At a glance** (held-out test subjects, 2,947 windows; host results)
+
+| | Accuracy | Parameter storage |
+|---|---:|---:|
+| Majority baseline | 18.22% | — |
+| Float linear model | 77.37% | 312 bytes |
+| int8 quantized model | 77.30% | 124 bytes incl. scales |
+
+`make verify` fails if host C++ predictions disagree with Python on the exported vectors. ESP32 execution, device latency, firmware flash and RAM are not yet measured. Details in [Results](#results).
+
 ## Data and pipeline
 
 The source contains waist-mounted smartphone accelerometer and gyroscope recordings from 30 subjects. UCI supplies filtered 128-sample windows at 50 Hz with 50% overlap. We use three axes of **total acceleration** and three axes of **body angular velocity**. For each axis, compute arithmetic mean and population standard deviation, giving 12 features. Total acceleration retains posture/gravity cues; gyro variability describes motion. We do not use UCI's 561 engineered features.
